@@ -1,0 +1,951 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Project HALT | Shaleena Egdell</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+
+        :root {
+            --cream: #F7F5EF;
+            --charcoal: #243C4C;
+            --burgundy: #243C4C;
+            --blue: #587989;
+            --beige: #E0E6E7;
+            --soft-blue: #A5BAC5;
+            --muted: #53616A;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--cream);
+            color: var(--charcoal);
+            font-family: 'DM Sans', sans-serif;
+            line-height: 1.7;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 500;
+            line-height: 1.1;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        /* =========================
+           NAVIGATION
+        ========================= */
+
+        header {
+            background: var(--cream);
+            border-bottom: 1px solid var(--beige);
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 26px 4%;
+            gap: 25px;
+        }
+
+        .logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 32px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 35px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            font-size: 11px;
+            letter-spacing: 1.6px;
+            text-transform: uppercase;
+            padding-bottom: 5px;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            border-bottom: 1px solid var(--charcoal);
+        }
+
+        /* =========================
+           GENERAL LAYOUT
+        ========================= */
+
+        .container {
+            width: 90%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        section {
+            padding: 65px 0;
+        }
+
+        .section-label {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 2.5px;
+            color: var(--blue);
+            margin-bottom: 22px;
+            font-weight: 500;
+        }
+
+        .section-title {
+            font-size: clamp(45px, 5vw, 76px);
+            margin-bottom: 25px;
+        }
+
+        p {
+            color: var(--muted);
+            font-size: 16px;
+            line-height: 1.8;
+        }
+
+        /* =========================
+           PROJECT HERO
+        ========================= */
+
+        .hero {
+            padding-top: 65px;
+            padding-bottom: 40px;
+        }
+
+        .hero h1 {
+            font-size: clamp(80px, 12vw, 170px);
+            line-height: 1;
+            margin: 35px 0;
+        }
+
+        .hero-description {
+            font-size: 20px;
+            margin-bottom: 35px;
+            max-width: 1000px;
+        }
+
+        .hero-image {
+            width: 100%;
+            aspect-ratio: 2.5 / 1;
+            overflow: hidden;
+            border-radius: 12px;
+            background: var(--beige);
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        figcaption {
+            font-size: 12px;
+            color: var(--muted);
+            line-height: 1.6;
+            margin-top: 12px;
+        }
+
+        /* =========================
+           PROJECT INFORMATION
+        ========================= */
+
+        .project-facts {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 35px;
+            padding: 35px 0;
+            border-bottom: 1px solid var(--soft-blue);
+        }
+
+        .fact-label {
+            font-size: 11px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--blue);
+            margin-bottom: 8px;
+        }
+
+        .fact-value {
+            font-size: 17px;
+        }
+
+        /* =========================
+           PROJECT OVERVIEW
+        ========================= */
+
+        .overview-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 70px;
+            align-items: start;
+        }
+
+        .overview-text p {
+            margin-bottom: 20px;
+        }
+
+        /* =========================
+           OBJECTIVES
+        ========================= */
+
+        .objectives {
+            background: var(--beige);
+        }
+
+        .objective-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 35px;
+            margin-top: 35px;
+        }
+
+        .objective-card {
+            border-top: 1px solid var(--charcoal);
+            padding-top: 20px;
+        }
+
+        .number {
+            font-size: 12px;
+            letter-spacing: 2px;
+            color: var(--blue);
+            margin-bottom: 12px;
+        }
+
+        .objective-card h3 {
+            font-size: 36px;
+            margin-bottom: 15px;
+        }
+
+        /* =========================
+           DESIGN PROCESS
+        ========================= */
+
+        .process-intro {
+            max-width: 800px;
+            margin-bottom: 45px;
+        }
+
+        .process-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            padding: 40px 0;
+            border-top: 1px solid var(--soft-blue);
+        }
+
+        .process-row.reverse .process-image {
+            order: 2;
+        }
+
+        .process-row.reverse .process-text {
+            order: 1;
+        }
+
+        .process-text h3 {
+            font-size: 45px;
+            margin: 12px 0 20px;
+        }
+
+        .image-placeholder {
+            width: 100%;
+            aspect-ratio: 4 / 3;
+            background: var(--beige);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 20px;
+            color: var(--muted);
+            font-size: 14px;
+            overflow: hidden;
+        }
+
+        .image-placeholder img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* =========================
+           PERSONAL CONTRIBUTIONS
+        ========================= */
+
+        .contributions {
+            background: var(--beige);
+        }
+
+        .contribution-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 70px;
+            align-items: start;
+        }
+
+        .contribution-item {
+            border-top: 1px solid var(--soft-blue);
+            padding: 20px 0;
+        }
+
+        .contribution-item h3 {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        /* =========================
+           OUTCOMES
+        ========================= */
+
+        .outcome-intro {
+            max-width: 850px;
+            margin-bottom: 35px;
+        }
+
+        .outcome-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        /* =========================
+           FOOTER
+        ========================= */
+
+        .bottom-navigation {
+            display: flex;
+            justify-content: space-between;
+            gap: 25px;
+            padding: 35px 0;
+            border-top: 1px solid var(--soft-blue);
+        }
+
+        .text-link {
+            display: inline-block;
+            font-size: 14px;
+            border-bottom: 1px solid var(--charcoal);
+            padding-bottom: 4px;
+        }
+
+        footer {
+            background: var(--charcoal);
+            color: var(--cream);
+            padding: 30px 5%;
+            font-size: 12px;
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        /* =========================
+           MOBILE RESPONSIVENESS
+        ========================= */
+
+        @media (max-width: 800px) {
+
+            nav {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .nav-links {
+                gap: 18px;
+                flex-wrap: wrap;
+            }
+
+            .nav-links a {
+                font-size: 10px;
+            }
+
+            section {
+                padding: 45px 0;
+            }
+
+            .hero h1 {
+                font-size: clamp(65px, 14vw, 100px);
+            }
+
+            .hero-image {
+                aspect-ratio: 4 / 3;
+            }
+
+            .project-facts,
+            .overview-grid,
+            .objective-grid,
+            .process-row,
+            .contribution-grid,
+            .outcome-grid {
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+
+            .process-row.reverse .process-image,
+            .process-row.reverse .process-text {
+                order: initial;
+            }
+
+            .process-text h3 {
+                font-size: 36px;
+            }
+
+            footer {
+                flex-direction: column;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+
+    <header>
+        <nav>
+
+            <a class="logo" href="index.html">
+                Shaleena <em>Egdell</em>
+            </a>
+
+            <div class="nav-links">
+
+                <a href="index.html">
+                    01 About Me
+                </a>
+
+                <a href="project.html" class="active">
+                    02 Project Entries
+                </a>
+
+                <a href="reflection.html">
+                    03 Reflection
+                </a>
+
+            </div>
+
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- PROJECT HERO -->
+
+        <section class="hero">
+
+            <div class="container">
+
+                <div class="section-label">
+                    Capstone Project / 2026–2027
+                </div>
+
+                <h1>Project <em>HALT.</em></h1>
+
+                <p class="hero-description">
+                    Reimagining vehicle barriers to create safer,
+                    more accessible shared spaces.
+                </p>
+
+                <figure>
+
+                    <div class="hero-image">
+                        <img src="capstone.jpg"
+                             alt="Vehicle barriers protecting a pedestrian area">
+                    </div>
+
+                    <figcaption>
+                        Vehicle barriers illustrate the balance between
+                        pedestrian protection and controlled vehicle access
+                        in shared public spaces.
+                    </figcaption>
+
+                </figure>
+
+                <div class="project-facts">
+
+                    <div>
+                        <div class="fact-label">Institution</div>
+                        <div class="fact-value">UBC Okanagan</div>
+                    </div>
+
+                    <div>
+                        <div class="fact-label">Course</div>
+                        <div class="fact-value">ENGR 499 — Capstone Design</div>
+                    </div>
+
+                    <div>
+                        <div class="fact-label">Discipline</div>
+                        <div class="fact-value">Multidisciplinary Engineering</div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- PROJECT OVERVIEW -->
+
+        <section>
+
+            <div class="container overview-grid">
+
+                <div>
+
+                    <div class="section-label">
+                        01 / The Challenge
+                    </div>
+
+                    <h2 class="section-title">
+                        Designing for <em>safer spaces.</em>
+                    </h2>
+
+                </div>
+
+                <div class="overview-text">
+
+                    <p>
+                        Public spaces must balance pedestrian safety with
+                        the need for vehicle access. While permanent
+                        vehicle barriers can provide protection, they may
+                        limit accessibility and operational flexibility.
+                    </p>
+
+                    <p>
+                        Project HALT explores the development of a removable
+                        vehicle barrier system that addresses these competing
+                        needs. Our objective is to investigate a solution
+                        that prioritizes safety while remaining practical
+                        for installation, removal, and everyday operation.
+                    </p>
+
+                    <p>
+                        Through a multidisciplinary approach, the project
+                        brings together engineering design, structural
+                        considerations, usability, and real-world
+                        implementation.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- PROJECT OBJECTIVES -->
+
+        <section class="objectives">
+
+            <div class="container">
+
+                <div class="section-label">
+                    02 / Project Objectives
+                </div>
+
+                <h2 class="section-title">
+                    What are we <em>designing for?</em>
+                </h2>
+
+                <div class="objective-grid">
+
+                    <article class="objective-card">
+
+                        <div class="number">01</div>
+
+                        <h3>Safety.</h3>
+
+                        <p>
+                            Investigate a barrier system that contributes
+                            to pedestrian protection and reduces risks
+                            associated with unwanted vehicle access.
+                        </p>
+
+                    </article>
+
+                    <article class="objective-card">
+
+                        <div class="number">02</div>
+
+                        <h3>Accessibility.</h3>
+
+                        <p>
+                            Consider the needs of pedestrians and authorized
+                            vehicles while maintaining flexibility in the
+                            use of shared public spaces.
+                        </p>
+
+                    </article>
+
+                    <article class="objective-card">
+
+                        <div class="number">03</div>
+
+                        <h3>Practicality.</h3>
+
+                        <p>
+                            Explore design solutions that consider
+                            installation, removal, maintenance,
+                            constructability, and ease of operation.
+                        </p>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- DESIGN PROCESS -->
+
+        <section>
+
+            <div class="container">
+
+                <div class="section-label">
+                    03 / The Design Journey
+                </div>
+
+                <h2 class="section-title">
+                    From concept to <em>solution.</em>
+                </h2>
+
+                <p class="process-intro">
+                    Engineering design is an iterative process. Project
+                    HALT provides an opportunity to explore how an initial
+                    problem can evolve into a practical engineering
+                    solution through research, evaluation, refinement,
+                    and testing.
+                </p>
+
+                <!-- STAGE 1 -->
+
+                <article class="process-row">
+
+                    <figure class="process-image">
+
+                        <div class="image-placeholder">
+                            Add research photograph or problem illustration
+                        </div>
+
+                        <figcaption>
+                            Figure 1. Existing vehicle barrier systems and
+                            the context informing the project requirements.
+                        </figcaption>
+
+                    </figure>
+
+                    <div class="process-text">
+
+                        <div class="number">
+                            Stage 01 / Research
+                        </div>
+
+                        <h3>Understanding the problem.</h3>
+
+                        <p>
+                            The first stage focuses on understanding existing
+                            vehicle barrier systems, identifying their
+                            limitations, and establishing the requirements
+                            that will guide the development of our solution.
+                        </p>
+
+                    </div>
+
+                </article>
+
+                <!-- STAGE 2 -->
+
+                <article class="process-row reverse">
+
+                    <figure class="process-image">
+
+                        <div class="image-placeholder">
+                            Add initial sketches or alternative concepts
+                        </div>
+
+                        <figcaption>
+                            Figure 2. Early design concepts illustrating
+                            alternative approaches to removable vehicle
+                            barriers.
+                        </figcaption>
+
+                    </figure>
+
+                    <div class="process-text">
+
+                        <div class="number">
+                            Stage 02 / Concept Development
+                        </div>
+
+                        <h3>Exploring possibilities.</h3>
+
+                        <p>
+                            Concept development involves exploring different
+                            approaches to the problem and evaluating their
+                            potential against the project objectives.
+                            Considerations include structural performance,
+                            usability, feasibility, and constructability.
+                        </p>
+
+                    </div>
+
+                </article>
+
+                <!-- STAGE 3 -->
+
+                <article class="process-row">
+
+                    <figure class="process-image">
+
+                        <div class="image-placeholder">
+                            Add CAD model, engineering drawing or simulation
+                        </div>
+
+                        <figcaption>
+                            Figure 3. Technical development of the proposed
+                            barrier design.
+                        </figcaption>
+
+                    </figure>
+
+                    <div class="process-text">
+
+                        <div class="number">
+                            Stage 03 / Engineering Development
+                        </div>
+
+                        <h3>Refining the design.</h3>
+
+                        <p>
+                            The engineering development stage focuses on
+                            translating conceptual ideas into a more
+                            detailed design. Technical analysis and design
+                            evaluation help identify limitations and inform
+                            further improvements.
+                        </p>
+
+                    </div>
+
+                </article>
+
+                <!-- STAGE 4 -->
+
+                <article class="process-row reverse">
+
+                    <figure class="process-image">
+
+                        <div class="image-placeholder">
+                            Add prototype photograph or testing results
+                        </div>
+
+                        <figcaption>
+                            Figure 4. Prototype development and evaluation
+                            of the proposed design.
+                        </figcaption>
+
+                    </figure>
+
+                    <div class="process-text">
+
+                        <div class="number">
+                            Stage 04 / Prototyping and Evaluation
+                        </div>
+
+                        <h3>Bringing the design to life.</h3>
+
+                        <p>
+                            The prototyping stage will provide an opportunity
+                            to evaluate the proposed design, investigate
+                            practical limitations, and determine how the
+                            solution can be improved through testing and
+                            further iteration.
+                        </p>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- PERSONAL CONTRIBUTIONS -->
+
+        <section class="contributions">
+
+            <div class="container contribution-grid">
+
+                <div>
+
+                    <div class="section-label">
+                        04 / My Contributions
+                    </div>
+
+                    <h2 class="section-title">
+                        My role in <em>the project.</em>
+                    </h2>
+
+                    <p>
+                        As a civil engineering student working within a
+                        multidisciplinary team, I am developing my ability
+                        to connect technical engineering considerations
+                        with the broader requirements of a real-world
+                        design project.
+                    </p>
+
+                </div>
+
+                <div>
+
+                    <!-- Replace these descriptions with your actual contributions -->
+
+                    <article class="contribution-item">
+
+                        <h3>Engineering design.</h3>
+
+                        <p>
+                            Describe the specific design components,
+                            calculations, research, or technical decisions
+                            that you personally contributed to.
+                        </p>
+
+                    </article>
+
+                    <article class="contribution-item">
+
+                        <h3>Design development.</h3>
+
+                        <p>
+                            Describe how your work contributed to the
+                            evaluation, refinement, or selection of the
+                            proposed design.
+                        </p>
+
+                    </article>
+
+                    <article class="contribution-item">
+
+                        <h3>Multidisciplinary collaboration.</h3>
+
+                        <p>
+                            Describe how you worked with other engineering
+                            disciplines, communicated technical information,
+                            and contributed to the team's progress.
+                        </p>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- PROJECT OUTCOMES -->
+
+        <section>
+
+            <div class="container">
+
+                <div class="section-label">
+                    05 / Project Outcomes
+                </div>
+
+                <h2 class="section-title">
+                    Looking <em>forward.</em>
+                </h2>
+
+                <p class="outcome-intro">
+                    Project HALT is currently in development. As the project
+                    progresses, further design refinement, prototyping,
+                    and evaluation will help determine the feasibility
+                    and performance of the proposed solution.
+                </p>
+
+                <div class="outcome-grid">
+
+                    <figure>
+
+                        <div class="image-placeholder">
+                            Add current or final design rendering
+                        </div>
+
+                        <figcaption>
+                            Figure 5. Proposed vehicle barrier design.
+                        </figcaption>
+
+                    </figure>
+
+                    <figure>
+
+                        <div class="image-placeholder">
+                            Add testing results, graph or prototype image
+                        </div>
+
+                        <figcaption>
+                            Figure 6. Engineering evaluation and
+                            performance assessment.
+                        </figcaption>
+
+                    </figure>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- BOTTOM NAVIGATION -->
+
+        <div class="container bottom-navigation">
+
+            <a class="text-link" href="index.html">
+                &larr; Back to About Me
+            </a>
+
+            <a class="text-link" href="reflection.html">
+                Read my reflection &rarr;
+            </a>
+
+        </div>
+
+    </main>
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <span>
+            Shaleena Egdell | Engineering Portfolio
+        </span>
+
+        <span>
+            University of British Columbia Okanagan
+        </span>
+
+    </footer>
+
+</body>
+</html>
