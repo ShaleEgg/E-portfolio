@@ -347,6 +347,56 @@
         }
 
         /* ========================================
+           ENGINEERING JOURNEY — SIX CARD LAYOUT
+        ======================================== */
+
+        #experience .experience-grid {
+            column-gap: 30px;
+            row-gap: 50px;
+        }
+
+        #experience .experience-card {
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+        }
+
+        #experience .image-placeholder {
+            width: 100%;
+            aspect-ratio: 4 / 3;
+            flex-shrink: 0;
+        }
+
+        #experience .experience-card .card-number {
+            font-size: 11px;
+            letter-spacing: 2px;
+            color: var(--slate);
+            text-transform: uppercase;
+        }
+
+        #experience .experience-card > p:last-of-type {
+            padding-bottom: 20px;
+        }
+
+        #experience .experience-card .text-link {
+            align-self: flex-start;
+            margin-top: auto;
+        }
+
+        #experience .pab-graphic svg {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        @media (max-width: 800px) {
+            #experience .experience-grid {
+                grid-template-columns: 1fr;
+                row-gap: 40px;
+            }
+        }
+
+        /* ========================================
            09. BEYOND ENGINEERING
            Same layout as Engineering Journey,
            but with larger photographs.
@@ -765,7 +815,7 @@
         </p>
 
         <h2 class="section-title">
-            Learning through <em>doing.</em>
+            The journey so <em>far.</em>
         </h2>
 
         <div class="experience-grid">
@@ -776,21 +826,27 @@
             <article class="experience-card">
 
                 <div class="image-placeholder">
-                    Add a workplace photograph
+                    Add a Mercury Structural photograph
                 </div>
 
                 <p class="card-number">
-                    01 / Industry
+                    01 / Industry Experience
                 </p>
 
                 <h3>Engineering in practice.</h3>
 
                 <p>
-                    Applying engineering principles in
-                    professional environments and developing
-                    an understanding of how real-world
+                    Over the past 18 months at Mercury Structural,
+                    I have had the opportunity to apply my academic
+                    knowledge in a professional engineering environment,
+                    develop my technical abilities, and gain a deeper
+                    understanding of how structural engineering
                     projects are designed and delivered.
                 </p>
+
+                <a class="text-link" href="industry.html">
+                    Explore my work &rarr;
+                </a>
 
             </article>
 
@@ -810,12 +866,20 @@
                 <h3>More than building bridges.</h3>
 
                 <p>
-                    As Team Captain of the UBCO Steel Bridge
-                    Design Team, I help lead a multidisciplinary
-                    student team through engineering design,
-                    project planning, fabrication, and
-                    competition preparation.
+                    As Team Captain of UBCO Steel Bridge,
+                    I lead a multidisciplinary student team
+                    through structural design, project planning,
+                    fabrication, and competition preparation.
+                    This experience has shaped my understanding
+                    of leadership and collaboration.
                 </p>
+
+                <a class="text-link"
+                   href="https://ubcosteelbridge.ca/"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    Visit our team website &rarr;
+                </a>
 
             </article>
 
@@ -835,15 +899,172 @@
                 <h3>Designing with purpose.</h3>
 
                 <p>
-                    Project HALT explores the development
-                    of removable vehicle barriers that
-                    enhance pedestrian safety while
-                    maintaining accessibility and
-                    operational flexibility.
+                    Project HALT explores the development of
+                    removable vehicle barriers that enhance
+                    pedestrian safety while maintaining
+                    accessibility and operational flexibility.
+                    Through this project, I am exploring how
+                    multidisciplinary engineering can address
+                    real-world challenges.
                 </p>
 
                 <a class="text-link" href="projects.html">
                     Explore the project &rarr;
+                </a>
+
+            </article>
+
+
+            <!-- CARD 4: DESIGN COMPETITIONS -->
+
+            <article class="experience-card">
+
+                <div class="image-placeholder">
+                    Add a design competition photograph
+                </div>
+
+                <p class="card-number">
+                    04 / Design Competitions
+                </p>
+
+                <h3>Embracing the challenge.</h3>
+
+                <p>
+                    Participating in and winning engineering
+                    design competitions throughout my degree
+                    has challenged me to think creatively,
+                    collaborate under pressure, and approach
+                    unfamiliar problems with confidence.
+                    These experiences have strengthened my
+                    passion for hands-on engineering.
+                </p>
+
+                <a class="text-link" href="competitions.html">
+                    Explore my achievements &rarr;
+                </a>
+
+            </article>
+
+
+            <!-- CARD 5: OUTREACH AND VOLUNTEERING -->
+
+            <article class="experience-card">
+
+                <div class="image-placeholder">
+                    Add an outreach photograph
+                </div>
+
+                <p class="card-number">
+                    05 / Outreach &amp; Volunteering
+                </p>
+
+                <h3>Inspiring the next generation.</h3>
+
+                <p>
+                    Through volunteering and outreach, I enjoy
+                    encouraging young girls to explore engineering,
+                    build confidence in their abilities, and
+                    discover the opportunities available to them
+                    in STEM. I hope to inspire more young women
+                    to see themselves pursuing a future in engineering.
+                </p>
+
+                <a class="text-link" href="outreach.html">
+                    Explore my outreach &rarr;
+                </a>
+
+            </article>
+
+
+            <!-- CARD 6: PROFESSIONAL ACTIVITIES BOARD -->
+
+            <article class="experience-card">
+
+                <div class="image-placeholder pab-graphic">
+
+                    <svg viewBox="0 0 400 300"
+                         xmlns="http://www.w3.org/2000/svg"
+                         role="img"
+                         aria-label="Professional Activities Board, UBC Okanagan School of Engineering">
+
+                        <rect width="400"
+                              height="300"
+                              fill="#E0E6E7"/>
+
+                        <rect x="18"
+                              y="18"
+                              width="364"
+                              height="264"
+                              fill="none"
+                              stroke="#A5BAC5"
+                              stroke-width="1"/>
+
+                        <text x="200"
+                              y="62"
+                              text-anchor="middle"
+                              font-family="DM Sans, sans-serif"
+                              font-size="10"
+                              letter-spacing="3"
+                              fill="#587989">
+                            UBC OKANAGAN
+                        </text>
+
+                        <text x="200"
+                              y="140"
+                              text-anchor="middle"
+                              font-family="Cormorant Garamond, Georgia, serif"
+                              font-size="80"
+                              fill="#243C4C">
+                            PAB
+                        </text>
+
+                        <text x="200"
+                              y="176"
+                              text-anchor="middle"
+                              font-family="Cormorant Garamond, Georgia, serif"
+                              font-size="22"
+                              fill="#243C4C">
+                            Professional Activities Board
+                        </text>
+
+                        <line x1="160"
+                              y1="198"
+                              x2="240"
+                              y2="198"
+                              stroke="#587989"
+                              stroke-width="1"/>
+
+                        <text x="200"
+                              y="233"
+                              text-anchor="middle"
+                              font-family="DM Sans, sans-serif"
+                              font-size="10"
+                              letter-spacing="2.5"
+                              fill="#587989">
+                            SCHOOL OF ENGINEERING
+                        </text>
+
+                    </svg>
+
+                </div>
+
+                <p class="card-number">
+                    06 / Professional Involvement
+                </p>
+
+                <h3>Contributing to something greater.</h3>
+
+                <p>
+                    Serving on the School of Engineering's
+                    Professional Activities Board for a year
+                    provided me with an opportunity to contribute
+                    to the broader engineering community and
+                    become involved in supporting the professional
+                    development of engineering students.
+                </p>
+
+                <a class="text-link" href="involvement.html">
+                    Discover my involvement &rarr;
                 </a>
 
             </article>
